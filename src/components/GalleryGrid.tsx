@@ -4,7 +4,7 @@ type Props = {
   onOpen: (src: string, alt?: string) => void
 }
 
-const images = ['/img1.svg','/img2.svg','/img1.svg','/img2.svg','/img1.svg','/img2.svg']
+const images = ['/images/gallery/jos.png', '/images/gallery/jos1.png', '/images/gallery/jos2.png', '/images/gallery/jos3.png']
 
 export default function GalleryGrid({onOpen}: Props){
   return (

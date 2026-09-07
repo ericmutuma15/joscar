@@ -11,7 +11,6 @@ export default function Header(){
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const closeButton = useRef<HTMLButtonElement>(null)
-  const mobileMenu = useRef<HTMLDivElement>(null)
   const loc = useLocation()
   const isActive = (path: string) => loc.pathname === path
 
@@ -26,18 +25,9 @@ export default function Header(){
   useEffect(() => {
     if (!open) return
     closeButton.current?.focus()
-    const handleKeydown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') { setOpen(false); return }
-      if (event.key !== 'Tab') return
-      const focusable = mobileMenu.current?.querySelectorAll<HTMLElement>('a[href], button:not([disabled])')
-      if (!focusable?.length) return
-      const first = focusable[0], last = focusable[focusable.length - 1]
-      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus() }
-      if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus() }
-    }
+    const handleKeydown = (event: KeyboardEvent) => { if (event.key === 'Escape') setOpen(false) }
     document.addEventListener('keydown', handleKeydown)
-    const previousOverflow = document.body.style.overflow; document.body.style.overflow = 'hidden'
-    return () => { document.removeEventListener('keydown', handleKeydown); document.body.style.overflow = previousOverflow }
+    return () => document.removeEventListener('keydown', handleKeydown)
   }, [open])
 
   return (
@@ -64,8 +54,8 @@ export default function Header(){
       </div>
 
       {open && (
-        <div className="mobile-menu-layer md:hidden" onMouseDown={event => { if (event.target === event.currentTarget) setOpen(false) }}>
-          <div ref={mobileMenu} id="mobile-navigation" className="mobile-menu" role="dialog" aria-modal="true" aria-label="Navigation menu">
+        <div id="mobile-navigation" className="mobile-menu-layer md:hidden">
+          <div className="mobile-menu" aria-label="Navigation menu">
             <div className="mobile-menu-top"><span>Explore Joscar</span><button ref={closeButton} type="button" className="icon-button" aria-label="Close navigation" title="Close navigation" onClick={() => setOpen(false)}>×</button></div>
             <nav aria-label="Mobile navigation">
               {navItems.map((item, index) => <Link key={item.to} to={item.to} style={{ '--link-index': index } as CSSProperties} aria-current={isActive(item.to) ? 'page' : undefined} className={isActive(item.to) ? 'active' : ''}>{item.label}<span aria-hidden="true">↗</span></Link>)}
