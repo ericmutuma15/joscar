@@ -18,22 +18,22 @@ export default function ContactForm(){
   return (
     <form onSubmit={submit} className="space-y-4 max-w-xl">
       <div>
-        <label className="block text-sm">Name</label>
-        <input value={name} onChange={e=>setName(e.target.value)} className="mt-1 block w-full border rounded px-3 py-2" />
+        <label htmlFor="contact-name" className="block text-sm">Name</label>
+        <input id="contact-name" required autoComplete="name" value={name} onChange={e=>setName(e.target.value)} className="mt-1 block w-full border rounded px-3 py-2" />
       </div>
       <div>
-        <label className="block text-sm">Email</label>
-        <input value={email} onChange={e=>setEmail(e.target.value)} type="email" className="mt-1 block w-full border rounded px-3 py-2" />
+        <label htmlFor="contact-email" className="block text-sm">Email</label>
+        <input id="contact-email" required autoComplete="email" value={email} onChange={e=>setEmail(e.target.value)} type="email" className="mt-1 block w-full border rounded px-3 py-2" />
       </div>
       <div>
-        <label className="block text-sm">Message</label>
-        <textarea value={message} onChange={e=>setMessage(e.target.value)} rows={4} className="mt-1 block w-full border rounded px-3 py-2" />
+        <label htmlFor="contact-message" className="block text-sm">Message</label>
+        <textarea id="contact-message" required value={message} onChange={e=>setMessage(e.target.value)} rows={4} className="mt-1 block w-full border rounded px-3 py-2" />
       </div>
       <div>
         <button type="submit" className="px-4 py-2 bg-primary text-white rounded">Send</button>
       </div>
-      {status==='success' && <div className="text-green-600">Message sent (demo)</div>}
-      {status==='error' && <div className="text-red-600">Please fill the required fields.</div>}
+      {status==='success' && <div role="status" className="text-green-600">Message sent (demo)</div>}
+      {status==='error' && <div role="alert" className="text-red-600">Please fill the required fields.</div>}
     </form>
   )
 }

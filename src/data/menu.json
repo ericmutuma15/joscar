@@ -1,0 +1,30 @@
+{
+  "currency": "KES",
+  "imagePlaceholder": "/images/menu/placeholder.jpg",
+  "imageDirectory": "/images/menu/",
+  "imageOverrides": {
+    "arrow-roots-nduma": "arrow-roots.webp",
+    "sweet-potatoes-ngwaci": "sweet-potatoes.webp",
+    "veg-spaghetti-noodles": "vegetable-spaghetti-noodles.webp",
+    "potato-and-bone-soup": "potato-bone-soup.webp"
+  },
+  "categories": {
+    "breakfast": {
+      "name": "Breakfast",
+      "items": [
+        ["african-tea", "African Tea", 100], ["andazi", "Andazi", 50], ["english-tea", "English Tea", 100], ["samosa", "samosa", 60], ["black-coffee", "Black Coffee", 80], ["chapati", "Chapati", 50], ["white-coffee", "White Coffee", 100], ["toast", "Toast", 40], ["masala-tea", "Masala Tea", 100], ["french-toast", "french Toast", 70], ["ginger-tea", "Ginger Tea", 100], ["pancake", "Pancake", 100], ["lemon-tea", "Lemon Tea", 80], ["bacon", "Bacon", 200], ["black-tea", "Black Tea", 50], ["meat-balls", "Meat Balls", 150], ["dawa", "Dawa", 100], ["fried-eggs", "Fried eggs", 80], ["roast-potatoes", "Roast potatoes", 100], ["vegetable-omelette", "Vegetable Omelette", 80], ["lyonnaise-potatoes", "Lyonnaise Potatoes", 100], ["boiled-eggs", "Boiled Eggs", 80], ["fried-matoke", "Fried Matoke", 100], ["chicken-wings", "Chicken Wings", 150], ["sweet-potatoes-ngwaci", "Sweet Potatoes (Ngwaci)", 100], ["arrow-roots-nduma", "Arrow Roots (Nduma)", 100], ["sausage", "Sausage", 60]
+      ]
+    },
+    "mainCourse": {
+      "name": "Main Course",
+      "note": "Accompanied with Ugali, Chapati or Rice",
+      "items": [
+        ["beef-dry-fry", "Beef Dry Fry", 350], ["beef-choma", "Beef Choma", 350], ["beef-stew", "Beef Stew", 350], ["goat-wet-fry", "Goat Wet Fry", 400], ["goat-dry-fry", "Goat Dry Fry", 400], ["goat-choma", "Goat Choma", 400], ["goat-stew", "Goat Stew", 400], ["rice-plain", "Rice Plain", 80], ["mukimo", "Mukimo", 200], ["vegetable-rice", "Vegetable Rice", 150], ["stewed-matoke", "Stewed Matoke", 250], ["mashed-potatoes", "Mashed Potatoes", 200], ["ugali-plain", "Ugali Plain", 50], ["dry-fry-chicken", "Dry Fry Chicken", 300], ["wet-fry-chicken", "Wet Fry Chicken", 300], ["kienyeji-wet-fry", "Kienyeji Wet Fry", 500], ["fish-wet-fry", "Fish Wet Fry", 600], ["fish-dry-fry", "Fish Dry Fry", 600], ["boiled-fish", "Boiled Fish", 600], ["matumbo-wet-fry", "Matumbo wet Fry", 200], ["matumbo-dry-fry", "Matumbo Dry Fry", 200], ["githeri", "Githeri", 150], ["mbaazi", "Mbaazi", 150], ["green-peas-stew", "Green Peas Stew", 100], ["veg-spaghetti-noodles", "Veg. Spaghetti Noodles", 200], ["gizzard", "Gizzard", 150], ["pilau", "Pilau", 250]
+      ]
+    },
+    "drinks": { "name": "Drinks", "items": [["soda", "Soda", 100], ["mineral-water", "Mineral Water", 100], ["blended-fruit-juice", "Blended Fruit Juice", 80], ["juices", "Juices", 100]] },
+    "salads": { "name": "Salads", "items": [["kachumbari-salad", "Kachumbari salad", 50], ["coleslaw-salad", "Coleslaw Salad", 60], ["tomato-cucumber-avocado-salad", "Tomato, Cucumber, Avocado Salad", 50]] },
+    "soups": { "name": "Soups", "items": [["bone-soup", "Bone Soup", 150], ["vegetable-soup", "Vegetable Soup", 150], ["butternut-soup", "Butternut Soup", 150], ["mushroom-soup", "Mushroom Soup", 250], ["potato-and-bone-soup", "Potato and bone Soup", 200]] }
+  },
+  "servicePeriods": { "breakfast": ["breakfast"], "lunch": ["mainCourse", "drinks", "salads", "soups"], "dinner": ["mainCourse", "drinks", "salads", "soups"] }
+}
